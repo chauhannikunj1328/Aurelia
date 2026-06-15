@@ -30,14 +30,12 @@ export default function StoriesPage() {
           <div className="rooms-grid">
             {articles.map((a) => (
               <Link key={a.slug} href={`/stories/${a.slug}`} style={{ textDecoration: "none", display: "block" }}>
-                <div style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden", marginBottom: "20px" }}>
+                <div className="img-zoom-wrap" style={{ position: "relative", aspectRatio: "4/3", marginBottom: "20px" }}>
                   <Image
                     src={a.image}
                     alt={a.title}
                     fill
-                    style={{ objectFit: "cover", transition: "transform 0.6s ease" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.04)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                    style={{ objectFit: "cover" }}
                   />
                 </div>
                 <p style={{ fontSize: "11px", letterSpacing: "0.12em", color: "var(--text-muted)", marginBottom: "10px" }}>{a.date}</p>

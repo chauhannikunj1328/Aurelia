@@ -48,15 +48,13 @@ export default function RoomsPage() {
           <div className="rooms-grid">
             {rooms.map((room) => (
               <Link key={room.slug} href={`/rooms/${room.slug}`} style={{ textDecoration: "none", display: "block" }}>
-                <div style={{ overflow: "hidden", marginBottom: "20px" }}>
-                  <div style={{ position: "relative", aspectRatio: "3/4", overflow: "hidden" }}>
+                <div style={{ marginBottom: "20px" }}>
+                  <div className="img-zoom-wrap" style={{ position: "relative", aspectRatio: "3/4" }}>
                     <Image
                       src={room.image}
                       alt={room.name}
                       fill
-                      style={{ objectFit: "cover", transition: "transform 0.6s ease" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.04)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                      style={{ objectFit: "cover" }}
                     />
                     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(12,11,9,0.75) 0%, transparent 55%)" }} />
                     <div style={{ position: "absolute", bottom: "24px", left: "24px", right: "24px" }}>
@@ -66,9 +64,7 @@ export default function RoomsPage() {
                     </div>
                   </div>
                   <div style={{ paddingTop: "16px", borderTop: "1px solid var(--border)", marginTop: "2px" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                      <p style={{ fontSize: "14px", color: "var(--text)" }}>{room.description}</p>
-                    </div>
+                    <p style={{ fontSize: "14px", color: "var(--text)", marginBottom: "6px" }}>{room.description}</p>
                     <p style={{ fontSize: "12px", color: "var(--text-muted)", letterSpacing: "0.06em" }}>{room.price}</p>
                   </div>
                 </div>
