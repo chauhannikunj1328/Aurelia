@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 const links = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Rooms", href: "/rooms" },
   { label: "Dining", href: "/dining" },
@@ -18,6 +19,7 @@ export default function Navbar() {
 
   return (
     <>
+      {/* ── Navbar bar ── */}
       <nav
         style={{
           position: "fixed",
@@ -28,149 +30,200 @@ export default function Navbar() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "20px clamp(20px, 4vw, 40px)",
-          background: "linear-gradient(to bottom, rgba(12,11,9,0.9) 0%, transparent 100%)",
+          padding: "0 24px",
+          height: "64px",
+          background: "rgba(12,11,9,0.55)",
+          backdropFilter: "blur(8px)",
+          WebkitBackdropFilter: "blur(8px)",
+          borderBottom: "1px solid rgba(240,237,228,0.06)",
         }}
       >
+        {/* Logo */}
         <Link
           href="/"
           style={{
-            fontFamily: "Cormorant, Georgia, serif",
-            fontSize: "18px",
-            letterSpacing: "0.12em",
-            color: "var(--text)",
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
             textDecoration: "none",
-            fontWeight: 600,
           }}
         >
-          AURELIA
+          {/* Decorative icon — ⊗ style compass mark */}
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ flexShrink: 0, opacity: 0.85 }}
+          >
+            <circle cx="10" cy="10" r="9" stroke="#f0ede4" strokeWidth="1" />
+            <circle cx="10" cy="10" r="3.5" stroke="#f0ede4" strokeWidth="1" />
+            <line x1="10" y1="1" x2="10" y2="19" stroke="#f0ede4" strokeWidth="1" />
+            <line x1="1" y1="10" x2="19" y2="10" stroke="#f0ede4" strokeWidth="1" />
+          </svg>
+
+          <span
+            style={{
+              fontFamily: "NeueMontreal, system-ui, sans-serif",
+              fontSize: "13px",
+              letterSpacing: "0.16em",
+              fontWeight: 500,
+              color: "var(--text)",
+              textTransform: "uppercase",
+            }}
+          >
+            Aurelia
+          </span>
         </Link>
 
-        {/* Desktop nav */}
-        <div
-          style={{
-            display: "flex",
-            gap: "32px",
-            alignItems: "center",
-          }}
-          className="hidden md:flex"
-        >
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              style={{
-                fontSize: "12px",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "var(--text-muted)",
-                textDecoration: "none",
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-            >
-              {l.label}
-            </Link>
-          ))}
+        {/* Right side: Book Now + Hamburger */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0" }}>
           <Link
             href="/rooms"
             style={{
               fontSize: "11px",
-              letterSpacing: "0.12em",
+              letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "var(--text)",
+              color: "#1a1714",
+              background: "#f0ede4",
               textDecoration: "none",
-              border: "1px solid rgba(240,237,228,0.3)",
-              padding: "8px 20px",
-              transition: "border-color 0.2s, background 0.2s",
+              padding: "0 24px",
+              height: "40px",
+              display: "flex",
+              alignItems: "center",
+              fontWeight: 500,
+              whiteSpace: "nowrap",
+              transition: "background 0.2s",
             }}
           >
             Book Now
           </Link>
-        </div>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden"
-          style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            display: "flex",
-            flexDirection: "column",
-            gap: "5px",
-            padding: "4px",
-          }}
-          aria-label="Menu"
-        >
-          <span
+          {/* Hamburger — crimson background */}
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label="Open menu"
             style={{
-              display: "block",
-              width: "24px",
-              height: "1px",
-              background: "var(--text)",
-              transition: "transform 0.2s",
-              transform: open ? "rotate(45deg) translateY(6px)" : "none",
+              width: "40px",
+              height: "40px",
+              background: open ? "#7a1515" : "var(--accent)",
+              border: "none",
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "5px",
+              padding: "0",
+              transition: "background 0.2s",
+              flexShrink: 0,
             }}
-          />
-          <span
-            style={{
-              display: "block",
-              width: "24px",
-              height: "1px",
-              background: "var(--text)",
-              opacity: open ? 0 : 1,
-              transition: "opacity 0.2s",
-            }}
-          />
-          <span
-            style={{
-              display: "block",
-              width: "24px",
-              height: "1px",
-              background: "var(--text)",
-              transition: "transform 0.2s",
-              transform: open ? "rotate(-45deg) translateY(-6px)" : "none",
-            }}
-          />
-        </button>
+          >
+            <span
+              style={{
+                display: "block",
+                width: "18px",
+                height: "1.5px",
+                background: "#f0ede4",
+                transition: "transform 0.25s",
+                transform: open ? "rotate(45deg) translateY(6.5px)" : "none",
+              }}
+            />
+            <span
+              style={{
+                display: "block",
+                width: "18px",
+                height: "1.5px",
+                background: "#f0ede4",
+                opacity: open ? 0 : 1,
+                transition: "opacity 0.2s",
+              }}
+            />
+            <span
+              style={{
+                display: "block",
+                width: "18px",
+                height: "1.5px",
+                background: "#f0ede4",
+                transition: "transform 0.25s",
+                transform: open ? "rotate(-45deg) translateY(-6.5px)" : "none",
+              }}
+            />
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile menu */}
-      {open && (
+      {/* ── Full-screen menu overlay ── */}
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 40,
+          background: "var(--bg)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "flex-start",
+          padding: "0 10vw",
+          gap: "8px",
+          pointerEvents: open ? "all" : "none",
+          opacity: open ? 1 : 0,
+          transform: open ? "none" : "translateY(-12px)",
+          transition: "opacity 0.3s ease, transform 0.3s ease",
+        }}
+      >
+        {links.map((l, i) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            onClick={() => setOpen(false)}
+            style={{
+              fontFamily: "Cormorant, Georgia, serif",
+              fontSize: "clamp(36px, 6vw, 80px)",
+              fontWeight: 300,
+              color: "var(--text)",
+              textDecoration: "none",
+              lineHeight: 1.2,
+              letterSpacing: "-0.01em",
+              opacity: open ? 1 : 0,
+              transform: open ? "none" : "translateY(10px)",
+              transition: `opacity 0.35s ease ${i * 0.04}s, transform 0.35s ease ${i * 0.04}s, color 0.2s`,
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text)")}
+          >
+            {l.label}
+          </Link>
+        ))}
+
+        {/* Bottom contact info */}
         <div
           style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 40,
-            background: "var(--bg)",
+            position: "absolute",
+            bottom: "40px",
+            left: "10vw",
+            right: "10vw",
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "32px",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            flexWrap: "wrap",
+            gap: "16px",
+            borderTop: "1px solid var(--border)",
+            paddingTop: "24px",
+            opacity: open ? 1 : 0,
+            transition: "opacity 0.4s ease 0.3s",
           }}
         >
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              style={{
-                fontFamily: "Cormorant, Georgia, serif",
-                fontSize: "32px",
-                color: "var(--text)",
-                textDecoration: "none",
-                letterSpacing: "0.05em",
-              }}
-            >
-              {l.label}
-            </Link>
-          ))}
+          <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>123 Vista Boulevard, Palm Heights</p>
+          <a
+            href="mailto:hello@aurelia.com"
+            style={{ fontSize: "13px", color: "var(--text-muted)", textDecoration: "none" }}
+          >
+            hello@aurelia.com
+          </a>
         </div>
-      )}
+      </div>
     </>
   );
 }
