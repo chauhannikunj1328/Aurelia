@@ -1,40 +1,23 @@
-import PageShell from "@/components/PageShell";
-import Image from "next/image";
-import Link from "next/link";
-
-export const metadata = { title: "Aurelia Premier — Rooms" };
+"use client";
+import RoomDetail from "@/components/RoomDetail";
 
 export default function PremierPage() {
   return (
-    <PageShell label="/ Premier" title="Aurelia Premier">
-      <section style={{ background: "var(--bg)", padding: "80px 0 120px" }}>
-        <div className="grid-2col" style={{ maxWidth: "1400px", margin: "0 auto", padding: "0 40px" }}>
-          <div style={{ position: "relative", aspectRatio: "3/4", overflow: "hidden" }}>
-            <Image src="/images/5baqDWM1vBNHKw7HCNQPGO3PFTw.jpg" alt="Aurelia Premier" fill style={{ objectFit: "cover" }} />
-          </div>
-          <div>
-            <p style={{ fontSize: "15px", lineHeight: 1.9, color: "var(--text-muted)", marginBottom: "32px" }}>
-              The pinnacle of the Aurelia experience. Our Premier suite commands sweeping
-              views, generous proportions, and an uncompromising level of finish — for guests
-              who settle only for the exceptional.
-            </p>
-            <p style={{ fontSize: "15px", lineHeight: 1.9, color: "var(--text-muted)", marginBottom: "48px" }}>
-              Private terrace, butler service, grand king bed, twin en-suites, and a
-              dedicated living and dining area. Your home above the city.
-            </p>
-            <Link
-              href="/contact"
-              style={{
-                fontSize: "11px", letterSpacing: "0.14em", textTransform: "uppercase",
-                color: "var(--bg)", background: "var(--text)", textDecoration: "none",
-                padding: "14px 32px", display: "inline-block",
-              }}
-            >
-              Book This Room
-            </Link>
-          </div>
-        </div>
-      </section>
-    </PageShell>
+    <RoomDetail
+      name="Aurelia Premier"
+      tagline="The pinnacle of the Aurelia experience."
+      price="$799"
+      description="Our Premier suite commands sweeping views, generous proportions, and an uncompromising level of finish — for guests who settle only for the exceptional. Private terrace, butler service, grand king bed, twin en-suites, and a dedicated living and dining area. Your home above the city. Every detail shaped around comfort, beauty, and complete privacy."
+      image="/images/5baqDWM1vBNHKw7HCNQPGO3PFTw.jpg"
+      galleryImages={[
+        "/images/XEdoAjoTrMFieokQt4liKfggcOI.png",
+        "/images/8OhuFkwTCPBRfT6plkJhhgwABhE.png",
+        "/images/gH4tZo5HIfRgI0xXhAK2kL6JLp0.png",
+      ]}
+      testimonial={{
+        text: "From check-in to checkout, everything felt effortless. Aurelia doesn't just offer rooms — it offers an experience.",
+        author: "A. Reyes, Guest",
+      }}
+    />
   );
 }
